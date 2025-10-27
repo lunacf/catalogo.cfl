@@ -1,0 +1,151 @@
+{% extends 'myapp/base.html' %}
+
+{% block title %}{{ producto.nombre }} - FCC {% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-6">
+        {% if producto.imagen %}
+            <img src="{{ producto.imagen.url }}" class="img-fluid rounded" alt="{{ producto.nombre }}">
+        {% else %}
+            <div class="bg-light d-flex align-items-center justify-content-center rounded" style="height: 400px;">
+                <i class="fas fa-image text-muted fa-5x"></i>
+            </div>
+        {% endif %}
+    </div>
+    
+    <div class="col-md-6">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="{% url 'home' %}">Inicio</a></li>
+                <li class="breadcrumb-item"><a href="?categoria={{ producto.categoria.id }}">{{ producto.categoria.nombre }}</a></li>
+                <li class="breadcrumb-item active">{{ producto.nombre }}</li>
+            </ol>
+        </nav>
+        
+        <h1>{{ producto.nombre }}</h1>
+        <h5 class="text-muted">Código: {{ producto.codigo }}</h5>
+        
+        <div class="mb-3">
+            <span class="badge bg-secondary fs-6">
+                <i class="fas fa-tag"></i> {{ producto.categoria.nombre }}
+            </span>
+        </div>
+        
+        <p class="lead">{{ producto.descripcion }}</p>
+        
+        <!-- Información de precios -->
+        <div class="card mb-3">
+            <div class="card-header">
+                <h5><i class="fas fa-dollar-sign"></i> Información de Precios</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-6">
+                        <strong>Precio de Costo:</strong>
+                        <div class="h4 text-warning">${{ producto.precio_costo|floatformat:2 }}</div>
+                    </div>
+                    <div class="col-6">
+                        <strong>Precio de Venta:</strong>
+                        <div class="h4 text-success">${{ producto.precio_venta|floatformat:2 }}</div>
+                    </div>
+                </div>
+                <hr>
+                <div class="text-center">
+                    <strong>Margen de Ganancia: </strong>
+                    <span class="badge bg-info fs-6">{{ producto.margen_ganancia|floatformat:1 }}%</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Información de stock -->
+        <div class="card mb-3">
+            <div class="card-header">
+                <h5><i class="fas fa-boxes"></i> Información de Inventario</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-6">
+                        <strong>Stock Actual:</strong>
+                        <div class="h4 {% if producto.stock_bajo %}text-danger{% else %}text-success{% endif %}">
+                            {{ producto.stock }} unidades
+                            {% if producto.stock_bajo %}
+                                <i class="fas fa-exclamation-triangle"></i>
+                            {% endif %}
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <strong>Stock Mínimo:</strong>
+                        <div class="h5 text-info">{{ producto.stock_minimo }} unidades</div>
+                    </div>
+                </div>
+                {% if producto.stock_bajo %}
+                    <div class="alert alert-warning mt-2">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        <strong>¡Atención!</strong> El stock está por debajo del mínimo recomendado.
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+        
+        <!-- Información adicional -->
+        <div class="card">
+            <div class="card-header">
+                <h5><i class="fas fa-info-circle"></i> Información Adicional</h5>
+            </div>
+            <div class="card-body">
+                <p><strong>Fecha de Creación:</strong> {{ producto.fecha_creacion|date:"d/m/Y H:i" }}</p>
+                <p><strong>Última Actualización:</strong> {{ producto.fecha_actualizacion|date:"d/m/Y H:i" }}</p>
+                <p><strong>Estado:</strong> 
+                    {% if producto.activo %}
+                        <span class="badge bg-success">Activo</span>
+                    {% else %}
+                        <span class="badge bg-danger">Inactivo</span>
+                    {% endif %}
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Productos relacionados -->
+{% if productos_relacionados %}
+<div class="row mt-5">
+    <div class="col-12">
+        <h3><i class="fas fa-th-large"></i> Productos Relacionados</h3>
+        <hr>
+    </div>
+</div>
+<div class="row">
+    {% for relacionado in productos_relacionados %}
+        <div class="col-lg-3 col-md-6 mb-3">
+            <div class="card h-100">
+                {% if relacionado.imagen %}
+                    <img src="{{ relacionado.imagen.url }}" class="card-img-top" style="height: 150px; object-fit: cover;">
+                {% else %}
+                    <div class="card-img-top bg-light d-flex align-items-center justify-content-center" style="height: 150px;">
+                        <i class="fas fa-image text-muted"></i>
+                    </div>
+                {% endif %}
+                <div class="card-body">
+                    <h6 class="card-title">{{ relacionado.nombre }}</h6>
+                    <p class="text-success">${{ relacionado.precio_venta|floatformat:2 }}</p>
+                    <a href="{% url 'producto_detalle' relacionado.id %}" class="btn btn-primary btn-sm">Ver</a>
+                </div>
+            </div>
+        </div>
+    {% endfor %}
+</div>
+{% endif %}
+
+<div class="row mt-3">
+    <div class="col-12">
+        <a href="{% url 'home' %}" class="btn btn-secondary">
+            <i class="fas fa-arrow-left"></i> Volver al catálogo
+        </a>
+        <a href="{% url 'editar_producto' producto.id %}" class="btn btn-warning ms-2">
+            <i class="fas fa-edit"></i> Editar Producto
+        </a>
+    </div>
+</div>
+{% endblock %}

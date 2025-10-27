@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}FCC{% endblock %}</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            /* Paleta Profesional para Ferretería */
+            --color-primario: #2c3e50;     /* Azul marino oscuro - profesional y confiable */
+            --color-secundario: #647c8b;   /* Azul medio - botones principales */
+            --color-acento: #e67e22;       /* Naranja cálido - acciones importantes */
+            --color-exito: #227444;        /* Verde - stock disponible, éxito */
+            --color-peligro: #e74c3c;      /* Rojo - alertas, stock bajo */
+            --color-advertencia: #f39c12;  /* Naranja - advertencias */
+            --color-info: #17a2b8;         /* Azul claro - información */
+            --color-texto: #2c3e50;        /* Texto principal */
+            --color-texto-secundario: #7f8d84; /* Texto secundario */
+            --color-fondo: #ecf0f1;        /* Fondo suave */
+            --color-borde: #bdc3c7;        /* Bordes suaves */
+        }
+        
+        /* Aplicación de colores profesionales */
+        .navbar-dark {
+            background-color: var(--color-primario) !important;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .navbar-brand {
+            font-weight: bold;
+            font-size: 1.5rem;
+            color: white !important;
+        }
+        
+        .navbar-nav .nav-link {
+            color: rgba(255,255,255,0.9) !important;
+            transition: color 0.3s ease;
+        }
+        
+        .navbar-nav .nav-link:hover {
+            color: white !important;
+            background-color: rgba(255,255,255,0.1);
+            border-radius: 4px;
+        }
+        
+        .btn-primary {
+            background-color: var(--color-secundario);
+            border-color: var(--color-secundario);
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            background-color: #4b8531;
+            border-color: #2980b9;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+        }
+        
+        .btn-success {
+            background-color: var(--color-exito);
+            border-color: var(--color-exito);
+        }
+        
+        .btn-warning {
+            background-color: var(--color-acento);
+            border-color: var(--color-acento);
+            color: white;
+        }
+        
+        .btn-danger {
+            background-color: var(--color-peligro);
+            border-color: var(--color-peligro);
+        }
+        
+        .text-primary { color: var(--color-secundario) !important; }
+        .text-success { color: var(--color-exito) !important; }
+        .text-warning { color: var(--color-advertencia) !important; }
+        .text-danger { color: var(--color-peligro) !important; }
+        .text-info { color: var(--color-info) !important; }
+        
+        body {
+            color: var(--color-texto);
+            background-color: #f8f9fa;
+        }
+        
+        .producto-card {
+            transition: all 0.3s ease;
+            height: 100%;
+            border: 1px solid var(--color-borde);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        .producto-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(44, 62, 80, 0.15);
+            border-color: var(--color-secundario);
+        }
+        
+        .card-header {
+            background-color: var(--color-primario);
+            color: white;
+            border-bottom: 2px solid var(--color-secundario);
+        }
+        
+        .badge {
+            font-size: 0.75rem;
+            padding: 0.5em 0.75em;
+        }
+        
+        .bg-primary { background-color: var(--color-secundario) !important; }
+        .bg-success { background-color: var(--color-exito) !important; }
+        .bg-warning { background-color: var(--color-advertencia) !important; }
+        .bg-danger { background-color: var(--color-peligro) !important; }
+        .bg-info { background-color: var(--color-info) !important; }
+        
+        .stock-bajo {
+            background-color: rgba(231, 76, 60, 0.1);
+            color: var(--color-peligro);
+            border: 1px solid rgba(231, 76, 60, 0.2);
+        }
+        
+        .stock-disponible {
+            background-color: rgba(39, 174, 96, 0.1);
+            color: var(--color-exito);
+            border: 1px solid rgba(39, 174, 96, 0.2);
+        }
+        
+        .precio-container {
+            background-color: var(--color-fondo);
+            padding: 15px;
+            border-radius: 6px;
+            margin: 10px 0;
+            border: 1px solid var(--color-borde);
+        }
+        
+        .alert {
+            border-radius: 6px;
+            border-width: 1px;
+        }
+        
+        .alert-info {
+            background-color: rgba(23, 162, 184, 0.1);
+            border-color: var(--color-info);
+            color: #0c5460;
+        }
+        
+        .footer {
+            background-color: var(--color-primario) !important;
+            color: white;
+        }
+        
+        .navbar-brand {
+            font-weight: bold;
+            font-size: 1.5rem;
+        }
+        
+        .dropdown-menu {
+            border: 1px solid var(--color-borde);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            border-radius: 6px;
+        }
+        
+        .dropdown-item:hover {
+            background-color: var(--color-fondo);
+            color: var(--color-primario);
+        }
+        
+        .form-control {
+            border: 1px solid var(--color-borde);
+            border-radius: 4px;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .form-control:focus {
+            border-color: var(--color-secundario);
+            box-shadow: 0 0 0 0.2rem rgba(52, 152, 219, 0.25);
+        }
+        
+        .breadcrumb {
+            background-color: var(--color-fondo);
+            border-radius: 6px;
+            padding: 12px 16px;
+        }
+        
+        .breadcrumb-item a {
+            color: var(--color-secundario);
+            text-decoration: none;
+        }
+        
+        .breadcrumb-item a:hover {
+            color: var(--color-primario);
+            text-decoration: underline;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            color: var(--color-primario);
+        }
+        
+        .text-muted {
+            color: var(--color-texto-secundario) !important;
+        }
+        
+        hr {
+            border-color: var(--color-borde);
+            opacity: 0.5;
+        }
+        
+        .heart-beat {
+            animation: heartbeat 1.5s ease-in-out infinite;
+            color: var(--color-peligro);
+        }
+        
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="{% url 'home' %}">
+                <i class="fas fa-hammer"></i> Ferretería Casa Cecilia
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'home' %}">
+                            <i class="fas fa-home"></i> Inicio
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'productos' %}">
+                            <i class="fas fa-tools"></i> Productos
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'categorias' %}">
+                            <i class="fas fa-tags"></i> Categorías
+                        </a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle text-warning" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <i class="fas fa-plus-circle"></i> Agregar
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="{% url 'agregar_categoria' %}">
+                                <i class="fas fa-tags"></i> Nueva Categoría
+                            </a></li>
+                            <li><a class="dropdown-item" href="{% url 'agregar_producto' %}">
+                                <i class="fas fa-box"></i> Nuevo Producto
+                            </a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/admin/" target="_blank">
+                            <i class="fas fa-cog"></i> Admin
+                        </a>
+                    </li>
+                </ul>
+                <!-- Búsqueda -->
+                <form class="d-flex" method="GET" action="{% url 'home' %}">
+                    <input class="form-control me-2" type="search" name="buscar" 
+                           placeholder="Buscar productos..." value="{{ busqueda }}">
+                    <button class="btn btn-outline-light" type="submit">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Contenido principal -->
+    <main class="container my-4">
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white text-center py-3 mt-5">
+        <div class="container">
+            <p>&copy; 2025 Ferretería Casa Cecilia. Todos los derechos reservados.</p>
+            <p class="small">Hecho con amor by cfl <i class="fas fa-heart text-danger heart-beat"></i> </p> 
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,95 @@
+{% extends 'myapp/base.html' %}
+
+{% block title %}Agregar Categoría - FCC {% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="{% url 'home' %}">Inicio</a></li>
+                <li class="breadcrumb-item"><a href="{% url 'categorias' %}">Categorías</a></li>
+                <li class="breadcrumb-item active">Agregar Categoría</li>
+            </ol>
+        </nav>
+        
+        <h1><i class="fas fa-tags"></i> Agregar Nueva Categoría</h1>
+        <hr>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-lg-6">
+        <div class="card">
+            <div class="card-header">
+                <h5><i class="fas fa-edit"></i> Información de la Categoría</h5>
+            </div>
+            <div class="card-body">
+                <form method="post">
+                    {% csrf_token %}
+                    
+                    <div class="mb-3">
+                        <label class="form-label">{{ form.nombre.label }}</label>
+                        {{ form.nombre }}
+                        {% if form.nombre.errors %}
+                            <div class="text-danger small">{{ form.nombre.errors.0 }}</div>
+                        {% endif %}
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">{{ form.descripcion.label }}</label>
+                        {{ form.descripcion }}
+                        {% if form.descripcion.errors %}
+                            <div class="text-danger small">{{ form.descripcion.errors.0 }}</div>
+                        {% endif %}
+                    </div>
+                    
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                        <a href="{% url 'categorias' %}" class="btn btn-secondary">
+                            <i class="fas fa-times"></i> Cancelar
+                        </a>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save"></i> Guardar Categoría
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-lg-6">
+        <div class="card bg-light">
+            <div class="card-header">
+                <h5><i class="fas fa-lightbulb"></i> Categorías Sugeridas para Ferretería</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-6">
+                        <ul class="list-unstyled">
+                            <li><i class="fas fa-hammer text-primary"></i> Herramientas Manuales</li>
+                            <li><i class="fas fa-bolt text-warning"></i> Herramientas Eléctricas</li>
+                            <li><i class="fas fa-screwdriver text-info"></i> Tornillería</li>
+                            <li><i class="fas fa-paint-brush text-success"></i> Pinturas</li>
+                            <li><i class="fas fa-wrench text-secondary"></i> Plomería</li>
+                        </ul>
+                    </div>
+                    <div class="col-6">
+                        <ul class="list-unstyled">
+                            <li><i class="fas fa-plug text-danger"></i> Electricidad</li>
+                            <li><i class="fas fa-building text-dark"></i> Construcción</li>
+                            <li><i class="fas fa-seedling text-success"></i> Jardinería</li>
+                            <li><i class="fas fa-lock text-warning"></i> Cerrajería</li>
+                            <li><i class="fas fa-car text-primary"></i> Automotriz</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="alert alert-info mt-3">
+                    <i class="fas fa-info-circle"></i>
+                    <strong>Tip:</strong> Crea las categorías principales primero, luego podrás agregar productos a cada una.
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
