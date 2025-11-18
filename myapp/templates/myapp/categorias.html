@@ -47,6 +47,9 @@
                                 <i class="fas fa-plus"></i> Agregar Producto
                             </a>
                         {% endif %}
+                        <button type="button" class="btn btn-danger btn-sm" onclick="confirmarEliminar('{{ categoria.nombre }}', {{ categoria.id }}, {{ categoria.productos.count }})">
+                            <i class="fas fa-trash"></i> Eliminar
+                        </button>
                     </div>
                 </div>
             </div>
@@ -77,6 +80,58 @@ function crearCategoriasIniciales() {
     if (confirm('¿Deseas crear categorías de ejemplo para ferretería?')) {
         alert('Esta funcionalidad requiere ejecutar: python manage.py crear_categorias');
     }
+}
+
+function confirmarEliminar(nombreCategoria, categoriaId, cantidadProductos) {
+    if (cantidadProductos > 0) {
+        alert('No se puede eliminar "' + nombreCategoria + '" porque tiene ' + cantidadProductos + ' producto(s) asociado(s).\n\nPrimero debes eliminar o reasignar los productos.');
+        return;
+    }
+    
+    if (confirm('¿Estás seguro de que deseas eliminar la categoría "' + nombreCategoria + '"?\n\nEsta acción no se puede deshacer.')) {
+        // Crear formulario y enviarlo
+        const form = document.createElement('form');
+        form.method = 'POST';
+        form.action = '/eliminar-categoria/' + categoriaId + '/';
+        
+        // Agregar token CSRF
+        const csrfToken = document.querySelector('[name=csrfmiddlewaretoken]');
+        if (csrfToken) {
+            const csrfInput = document.createElement('input');
+            csrfInput.type = 'hidden';
+            csrfInput.name = 'csrfmiddlewaretoken';
+            csrfInput.value = csrfToken.value;
+            form.appendChild(csrfInput);
+        } else {
+            // Si no hay token en la página, obtenerlo de las cookies
+            const token = getCookie('csrftoken');
+            if (token) {
+                const csrfInput = document.createElement('input');
+                csrfInput.type = 'hidden';
+                csrfInput.name = 'csrfmiddlewaretoken';
+                csrfInput.value = token;
+                form.appendChild(csrfInput);
+            }
+        }
+        
+        document.body.appendChild(form);
+        form.submit();
+    }
+}
+
+function getCookie(name) {
+    let cookieValue = null;
+    if (document.cookie && document.cookie !== '') {
+        const cookies = document.cookie.split(';');
+        for (let i = 0; i < cookies.length; i++) {
+            const cookie = cookies[i].trim();
+            if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                break;
+            }
+        }
+    }
+    return cookieValue;
 }
 </script>
 {% endblock %}

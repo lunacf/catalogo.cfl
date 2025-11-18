@@ -9,33 +9,33 @@
     <style>
         :root {
             /* Paleta Profesional para Ferretería */
-            --color-primario: #2c3e50;     /* Azul marino oscuro - profesional y confiable */
-            --color-secundario: #647c8b;   /* Azul medio - botones principales */
+            --color-primario: #88551c;     /* Azul marino oscuro - profesional y confiable */
+            --color-secundario: #94897b;   /* Azul medio - botones principales */
             --color-acento: #e67e22;       /* Naranja cálido - acciones importantes */
             --color-exito: #227444;        /* Verde - stock disponible, éxito */
             --color-peligro: #e74c3c;      /* Rojo - alertas, stock bajo */
             --color-advertencia: #f39c12;  /* Naranja - advertencias */
-            --color-info: #17a2b8;         /* Azul claro - información */
-            --color-texto: #2c3e50;        /* Texto principal */
+            --color-info: #378637;         /* Azul claro - información */
+            --color-texto: #a89e8f;        /* Texto principal */
             --color-texto-secundario: #7f8d84; /* Texto secundario */
-            --color-fondo: #ecf0f1;        /* Fondo suave */
-            --color-borde: #bdc3c7;        /* Bordes suaves */
+            --color-fondo: #c0c5b3;        /* Fondo suave */
+            --color-borde: #8aacc2;        /* Bordes suaves */
         }
         
         /* Aplicación de colores profesionales */
         .navbar-dark {
             background-color: var(--color-primario) !important;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            box-shadow: 0 2px 4px rgba(26, 108, 155, 0.1);
         }
         
         .navbar-brand {
             font-weight: bold;
             font-size: 1.5rem;
-            color: white !important;
+            color: rgb(187, 116, 24) !important;
         }
         
         .navbar-nav .nav-link {
-            color: rgba(255,255,255,0.9) !important;
+            color: rgba(189, 95, 41, 0.9) !important;
             transition: color 0.3s ease;
         }
         
@@ -67,7 +67,7 @@
         .btn-warning {
             background-color: var(--color-acento);
             border-color: var(--color-acento);
-            color: white;
+            color: rgb(168, 76, 76);
         }
         
         .btn-danger {
@@ -83,7 +83,7 @@
         
         body {
             color: var(--color-texto);
-            background-color: #f8f9fa;
+            background-color: #f3f3f3;
         }
         
         .producto-card {
@@ -145,7 +145,7 @@
         .alert-info {
             background-color: rgba(23, 162, 184, 0.1);
             border-color: var(--color-info);
-            color: #0c5460;
+            color: #396269;
         }
         
         .footer {
@@ -177,7 +177,7 @@
         
         .form-control:focus {
             border-color: var(--color-secundario);
-            box-shadow: 0 0 0 0.2rem rgba(52, 152, 219, 0.25);
+            box-shadow: 0 0 0 0.2rem rgba(151, 80, 22, 0.25);
         }
         
         .breadcrumb {
@@ -223,10 +223,10 @@
 </head>
 <body>
     <!-- Navbar -->
-    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <nav class="navbar navbar-expand-lg">
         <div class="container">
             <a class="navbar-brand" href="{% url 'home' %}">
-                <i class="fas fa-hammer"></i> Ferretería Casa Cecilia
+                <i class="fas fa-hammer"></i> <u>Ferretería</u> Casa Cecilia
             </a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
                 <span class="navbar-toggler-icon"></span>
@@ -236,11 +236,6 @@
                     <li class="nav-item">
                         <a class="nav-link" href="{% url 'home' %}">
                             <i class="fas fa-home"></i> Inicio
-                        </a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="{% url 'productos' %}">
-                            <i class="fas fa-tools"></i> Productos
                         </a>
                     </li>
                     <li class="nav-item">
@@ -270,7 +265,7 @@
                 <!-- Búsqueda -->
                 <form class="d-flex" method="GET" action="{% url 'home' %}">
                     <input class="form-control me-2" type="search" name="buscar" 
-                           placeholder="Buscar productos..." value="{{ busqueda }}">
+                           placeholder="Buscar productos..." value="{{ busqueda|default:'' }}">
                     <button class="btn btn-outline-light" type="submit">
                         <i class="fas fa-search"></i>
                     </button>

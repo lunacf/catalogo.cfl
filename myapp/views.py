@@ -32,11 +32,6 @@ def home(request):
     }
     return render(request, 'myapp/home.html', context)
 
-def productos(request):
-    """Vista de todos los productos"""
-    productos = Producto.objects.filter(activo=True).select_related('categoria')
-    return render(request, 'myapp/productos.html', {'productos': productos})
-
 def categorias(request):
     """Vista de todas las categorías"""
     categorias = Categoria.objects.all().prefetch_related('productos')
@@ -105,6 +100,22 @@ def agregar_categoria(request):
         form = CategoriaForm()
     
     return render(request, 'myapp/agregar_categoria.html', {'form': form})
+
+def eliminar_categoria(request, categoria_id):
+    """Vista para eliminar una categoría"""
+    categoria = get_object_or_404(Categoria, id=categoria_id)
+    
+    if request.method == 'POST':
+        nombre_categoria = categoria.nombre
+        # Verificar si tiene productos asociados
+        if categoria.productos.count() > 0:
+            messages.error(request, f'No se puede eliminar "{nombre_categoria}" porque tiene {categoria.productos.count()} producto(s) asociado(s).')
+        else:
+            categoria.delete()
+            messages.success(request, f'Categoría "{nombre_categoria}" eliminada exitosamente.')
+        return redirect('categorias')
+    
+    return render(request, 'myapp/confirmar_eliminar_categoria.html', {'categoria': categoria})
 
 def busqueda_avanzada(request):
     """Vista de búsqueda avanzada de productos"""

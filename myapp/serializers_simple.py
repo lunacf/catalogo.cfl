@@ -7,7 +7,7 @@ class CategoriaSerializer(serializers.ModelSerializer):
     
     class Meta:
         model = Categoria
-        fields = ['id', 'nombre', 'descripcion']  # Qué campos enviar en JSON
+        fields = ['id', 'nombre', 'descripcion']  # JSON
 
 class ProductoSerializer(serializers.ModelSerializer):
     """Convierte el modelo Producto a JSON para la API"""

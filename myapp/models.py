@@ -42,3 +42,20 @@ class Producto(models.Model):
     class Meta:
         ordering = ['categoria', 'nombre']
 
+class Productos:
+    """Clase contenedora para operaciones relacionadas con productos"""
+    
+    @staticmethod
+    def obtener_productos_activos():
+        """Retorna un queryset de productos activos"""
+        return Producto.objects.filter(activo=True)
+        ordering = ['nombre']
+        
+    @staticmethod
+    def buscar_por_codigo(codigo):
+        """Busca un producto por su código único"""
+        try:
+            return Producto.objects.get(codigo=codigo)
+        except Producto.DoesNotExist:
+            return None
+        

@@ -20,5 +20,5 @@ from django.urls import include, path
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('', include('myapp.urls')),  # URLs para templates Django (existente)
-    path('', include('myapp.api_urls_simple')),  # 🚀 Mi primera API REST
+    path('', include('myapp.api_urls_simple')), 
 ]
